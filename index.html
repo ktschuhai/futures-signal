@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08111f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Futures Signal"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="description" content="FUTURES SIGNAL - phân tích phái sinh hỗ trợ giao dịch cổ phiếu cơ sở"><link rel="manifest" href="manifest.webmanifest"><title>FUTURES SIGNAL 0.6</title>
+<style>
+:root{--bg:#07111f;--panel:#101d30;--panel2:#14243a;--line:#263a54;--text:#e8f0fa;--muted:#91a5bf;--green:#27c58b;--red:#ff657d;--amber:#f4bd55;--blue:#71adff;--shadow:0 12px 30px #0003}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1b3555 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1440px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#2879d8,#20c997);display:grid;place-items:center;font-weight:900;color:#06111e;font-size:18px}.brand h1{font-size:18px;letter-spacing:1.7px;margin:0}.sub,.muted,.mini{color:var(--muted)}.sub{font-size:10px;letter-spacing:1px}.status{display:flex;align-items:center;gap:8px;color:var(--amber);background:#302713;border:1px solid #665126;padding:8px 12px;border-radius:999px;font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}.actions{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:1px solid var(--line);background:#192b43;color:var(--text);padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:650;font-size:12px}button:hover{filter:brightness(1.13)}button.primary{background:#1769bd;border-color:#287bd0}button.good{background:#14533f;border-color:#247b5e}button.danger{background:#552635;border-color:#81394e}.notice{border:1px solid #745c2c;background:#2b2416;color:#f4d79a;padding:11px 14px;border-radius:10px;margin-bottom:14px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.card{background:linear-gradient(180deg,#122137,#0e1a2b);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0;box-shadow:var(--shadow)}.metric-label{color:var(--muted);font-size:11px}.metric{font-size:25px;font-weight:780;letter-spacing:-.7px;margin:7px 0 2px}.delta{font-size:11px}.up{color:var(--green)}.down{color:var(--red)}.amber{color:var(--amber)}.section{margin-top:12px}.main-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:11px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.card-head h2{font-size:13px;margin:0}.tag{font-size:10px;padding:4px 7px;border-radius:6px;background:#1a2c43;color:#a9c4e6;white-space:nowrap}.chart{height:230px;width:100%;display:block}.legend{display:flex;gap:16px;color:var(--muted);font-size:10px;margin-top:5px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.signal{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border-radius:11px;background:#18283a;border:1px solid #354960}.signal strong{font-size:18px}.signal small{display:block;color:#a9bdcf;margin-top:3px}.confidence{font-size:25px;font-weight:850}.rows{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:11px}.rows div:nth-child(odd){color:var(--muted)}.divider{height:1px;background:var(--line);margin:12px 0}.table{width:100%;border-collapse:collapse;font-size:11px}.table th{text-align:left;color:var(--muted);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line)}.table td{padding:9px 6px;border-bottom:1px solid #1b2a3e}.right{text-align:right}.footer{color:#71869f;font-size:10px;text-align:center;padding:20px}.mini{font-size:10px}.bar{height:7px;background:#20334b;border-radius:8px;overflow:hidden;margin-top:7px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#247bd2,#26c48b);width:0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{background:#1c4772;border-color:#397fc1}.panel{display:none}.panel.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select{width:100%;background:#091626;border:1px solid #2a405b;color:var(--text);padding:10px;border-radius:8px;font:inherit;min-width:0}.field input:focus{outline:1px solid var(--blue);border-color:var(--blue)}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.empty{padding:18px;text-align:center;color:var(--muted);font-size:11px}.logrow{display:grid;grid-template-columns:145px 1fr 90px;gap:10px;padding:9px 3px;border-bottom:1px solid #1b2a3e;font-size:11px}.pill{padding:3px 7px;border-radius:6px;background:#172940;color:#b7c9de;font-size:10px}.warning{color:var(--amber)}.ok{color:var(--green)}.bad{color:var(--red)}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.smallbtn{padding:6px 9px;font-size:10px}.footnote{font-size:10px;color:var(--muted);line-height:1.5}.stock-controls{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:9px}.stock-table-wrap{overflow-x:auto}.stock-table{min-width:850px}.flowbar{height:6px;background:#20334b;border-radius:8px;overflow:hidden;min-width:75px}.flowbar span{display:block;height:100%}.ticker{font-weight:800;letter-spacing:.4px}.stock-actions{display:flex;gap:5px}.stock-actions button{padding:5px 7px;font-size:10px}
+.ta-metric{font-size:20px}.ta-chip{display:inline-block;padding:3px 7px;border-radius:6px;background:#172940;margin:2px 4px 2px 0;font-size:10px}.signal small{max-width:760px}.signal{min-height:72px}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main-grid{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.stock-controls{grid-template-columns:1fr 1fr}.wrap{padding:11px}.metric{font-size:21px}.grid{gap:7px}.card{padding:11px}.chart{height:185px}.top{align-items:flex-start}.actions{width:100%}.actions button{flex:1}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.logrow{grid-template-columns:90px 1fr}.logrow span:last-child{display:none}.brand h1{font-size:16px}}
+
+.install-help{position:fixed;inset:0;z-index:9999;background:#020813d9;display:none;align-items:center;justify-content:center;padding:16px}
+.install-help.show{display:flex}
+.install-box{width:min(520px,100%);max-height:88vh;overflow:auto;background:#102039;border:1px solid #35506f;border-radius:16px;padding:20px;box-shadow:0 20px 60px #0008}
+.install-box h2{margin:0 0 10px;font-size:18px}
+.install-box p,.install-box li{font-size:13px;color:#c4d3e5;line-height:1.6}
+.install-box .close-row{display:flex;justify-content:flex-end;margin-top:14px}
+.install-box .install-platform{padding:11px;border:1px solid #2b4563;border-radius:10px;margin:9px 0;background:#0b192b}
+.install-box strong{color:#fff}
+@media(max-width:540px){#installGuideBtn{flex:1}.install-box{padding:16px}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="logo">FS</div><div><h1>FUTURES SIGNAL</h1><div class="sub">DERIVATIVES → CASH MARKET INTELLIGENCE · VERSION 0.6</div></div></div><div class="status" id="conn"><span class="dot"></span><span id="connText">CHƯA CÓ DỮ LIỆU THỊ TRƯỜNG</span></div><div class="actions"><button id="installGuideBtn">Cài ứng dụng</button><button id="notifyBtn">♧ Bật cảnh báo</button><button id="demoBtn" class="primary">Nạp dữ liệu minh họa</button></div></header>
+<div class="install-help" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+ <div class="install-box">
+  <h2 id="installTitle">Cài FUTURES SIGNAL trên thiết bị</h2>
+  <p>Ứng dụng dùng chung trên máy tính và iPhone. Không cần App Store hay Google Play.</p>
+  <div class="install-platform">
+   <strong>iPhone (bắt buộc dùng Safari)</strong>
+   <ol><li>Mở địa chỉ FUTURES SIGNAL bằng Safari.</li><li>Bấm nút Chia sẻ (hình vuông có mũi tên).</li><li>Chọn “Thêm vào MH chính” (Add to Home Screen).</li><li>Bật “Mở dưới dạng ứng dụng web” nếu iOS hiển thị tùy chọn, rồi bấm Thêm.</li></ol>
+  </div>
+  <div class="install-platform">
+   <strong>Máy tính Windows (Chrome hoặc Edge)</strong>
+   <ol><li>Mở cùng địa chỉ HTTPS bằng Chrome hoặc Edge.</li><li>Bấm biểu tượng cài đặt ở cuối thanh địa chỉ, hoặc menu trình duyệt → “Cài đặt FUTURES SIGNAL”.</li><li>Xác nhận cài đặt. App sẽ mở trong cửa sổ riêng.</li></ol>
+  </div>
+  <p class="mini">Nếu nút cài không xuất hiện, hãy kiểm tra app đã được đưa lên địa chỉ HTTPS. Mở bằng file trên máy tính hoặc HTTP thông thường sẽ không cài PWA đầy đủ.</p>
+  <div class="close-row"><button class="primary" id="closeInstallHelp">Đã hiểu</button></div>
+ </div>
+</div>
+
+<div class="notice" id="notice"><b>CHƯA KẾT NỐI REALTIME:</b> Bản 0.6 hỗ trợ cài đặt trên máy tính và iPhone. Hiện chưa có nguồn dữ liệu thị trường miễn phí nào được xác thực để tự động kết nối; dữ liệu thật chỉ hiển thị khi có feed hợp lệ. Chưa có quyền/feed VNDirect đã xác thực nên không hiển thị giá thật.</div>
+<div class="grid">
+ <div class="card"><div class="metric-label">VN30F1M · HỢP ĐỒNG</div><div class="metric" id="fut">—</div><div class="delta muted" id="futChg">Chờ dữ liệu</div></div>
+ <div class="card"><div class="metric-label">VN30 · CHỈ SỐ CƠ SỞ</div><div class="metric" id="vn30">—</div><div class="delta muted" id="vn30Chg">Chờ dữ liệu</div></div>
+ <div class="card"><div class="metric-label">BASIS · F1M − VN30</div><div class="metric" id="basis">—</div><div class="delta muted" id="basisDesc">Chờ dữ liệu</div></div>
+ <div class="card"><div class="metric-label">OPEN INTEREST · OI</div><div class="metric" id="oi">—</div><div class="delta muted" id="oiDesc">Chờ dữ liệu</div></div>
+</div>
+<div class="main-grid section"><section class="card"><div class="card-head"><h2>Diễn biến snapshot trong phiên</h2><span class="tag" id="chartTag">CHƯA CÓ DỮ LIỆU</span></div><canvas class="chart" id="chart" width="900" height="300"></canvas><div class="legend"><span><i style="background:#65aaff"></i>VN30F1M</span><span><i style="background:#2bc993"></i>VN30</span></div></section>
+<section class="card"><div class="card-head"><h2>Tín hiệu / dự báo</h2><span class="tag">15 / 30 / 60 PHÚT</span></div><div class="signal" id="signal"><div><strong id="signalText">CHỜ DỮ LIỆU</strong><small id="signalSub">Cần tối thiểu 2 snapshot hợp lệ</small></div><div class="confidence" id="confidence">—</div></div><div class="mini" style="margin-top:7px">Điểm tín hiệu là điểm mô hình thử nghiệm, không phải xác suất thắng đã kiểm định.</div><div class="divider"></div><div class="rows"><div>Xu hướng 15 phút</div><b id="p15">—</b><div>Xu hướng 30 phút</div><b id="p30">—</b><div>Xu hướng 60 phút</div><b id="p60">—</b><div>Hành động cơ sở</div><b id="cashAction">—</b></div><div class="divider"></div><div class="mini" id="reason">Nhập snapshot để xem giải thích.</div></section></div>
+<div class="main-grid section"><section class="card"><div class="card-head"><h2>Bảng xác nhận tín hiệu</h2><span class="tag">MODEL CHECKS</span></div><table class="table"><thead><tr><th>Chỉ báo</th><th class="right">Giá trị</th><th class="right">Đánh giá</th></tr></thead><tbody><tr><td>Momentum F1M</td><td class="right" id="mom">—</td><td class="right" id="momState">—</td></tr><tr><td>Basis</td><td class="right" id="basis2">—</td><td class="right" id="basisState">—</td></tr><tr><td>OI</td><td class="right" id="oi2">—</td><td class="right" id="oiState">—</td></tr><tr><td>Khối lượng</td><td class="right" id="vol">—</td><td class="right" id="volState">—</td></tr><tr><td>Độ rộng thị trường</td><td class="right" id="breadth">—</td><td class="right" id="breadthState">—</td></tr></tbody></table></section>
+<section class="card"><div class="card-head"><h2>Trạng thái dữ liệu</h2><span class="tag">DEVICE LOCAL</span></div><div class="rows"><div>Nguồn</div><b id="source">Chưa kết nối</b><div>Snapshot gần nhất</div><b id="updated">—</b><div>Số snapshot</div><b id="snapCount">0</b><div>Chất lượng</div><b id="quality">Chưa xác định</b><div>Thiết bị</div><b id="device">Thiết bị hiện tại</b><div>Lưu trữ</div><b class="ok">Local trên thiết bị</b></div><div class="divider"></div><div class="mini">Ứng dụng không giả lập trạng thái realtime. Dữ liệu cũ hoặc thiếu trường sẽ không được xem là tín hiệu giao dịch.</div><div class="bar"><span id="healthBar"></span></div></section></div>
+<section class="card section" id="stocksPanel"><div class="card-head"><h2>Dòng tiền cổ phiếu theo dõi</h2><span class="tag">CASH FLOW WATCHLIST</span></div>
+<div class="notice" style="margin-bottom:12px">Theo dõi từng mã mày thường giao dịch: giá, % biến động, khối lượng, giá trị giao dịch, mua/bán chủ động và mua ròng nước ngoài. Khi chưa có dữ liệu mua/bán chủ động, ứng dụng chỉ đánh giá dòng tiền proxy từ giá + thanh khoản và sẽ ghi rõ độ tin cậy thấp.</div>
+<div class="formgrid" style="margin-bottom:10px"><div class="field"><label>Mã cổ phiếu</label><input id="stockTicker" maxlength="12" placeholder="Ví dụ: STB"></div><div class="field"><label>Giá hiện tại</label><input id="stockPrice" type="number" step="0.01" placeholder="Ví dụ: 32.5"></div><div class="field"><label>Thay đổi (%)</label><input id="stockChange" type="number" step="0.01" placeholder="Ví dụ: 1.25"></div><div class="field"><label>Khối lượng khớp (cổ phiếu)</label><input id="stockVolume" type="number" step="1" placeholder="Ví dụ: 2500000"></div>
+<div class="field"><label>Giá trị giao dịch (tỷ đồng)</label><input id="stockTurnover" type="number" step="0.01" placeholder="Ví dụ: 82.5"></div><div class="field"><label>GT mua chủ động lũy kế (tỷ)</label><input id="stockBuy" type="number" step="0.01" placeholder="Lũy kế trong phiên"></div><div class="field"><label>GT bán chủ động lũy kế (tỷ)</label><input id="stockSell" type="number" step="0.01" placeholder="Lũy kế trong phiên"></div><div class="field"><label>NN mua ròng (tỷ)</label><input id="stockForeign" type="number" step="0.01" placeholder="Có thể bỏ trống"></div></div>
+<div class="form-actions"><button class="primary" id="saveStock">Lưu snapshot dòng tiền</button><button id="addTicker">Thêm mã vào watchlist</button><button id="exportStocks">Xuất dữ liệu cổ phiếu</button></div>
+<div class="divider"></div><div class="card-head"><h2>Danh sách cổ phiếu</h2><span class="tag" id="stockCount">0 MÃ</span></div><div class="stock-table-wrap"><table class="table stock-table"><thead><tr><th>Mã</th><th class="right">Giá</th><th class="right">% ngày</th><th class="right">GTGD (tỷ)</th><th class="right">Dòng tiền ròng (tỷ)</th><th>Đánh giá dòng tiền</th><th>Độ tin cậy</th><th></th></tr></thead><tbody id="stockRows"><tr><td colspan="8" class="empty">Chưa có mã theo dõi.</td></tr></tbody></table></div>
+
+<div class="divider"></div>
+<div class="card-head"><h2>PHÂN TÍCH KỸ THUẬT & KHUYẾN NGHỊ</h2><span class="tag">OHLCV · MA · RSI · MACD</span></div>
+<div class="notice">Nhập lịch sử nến OHLCV bằng CSV để tính chỉ báo. Khuyến nghị là bộ lọc hỗ trợ, không phải lệnh mua/bán tự động. Cần tối thiểu 60 nến để đánh giá MA50 đáng tin cậy.</div>
+<div class="formgrid">
+ <div class="field"><label>Mã cổ phiếu phân tích</label><input id="taTicker" maxlength="12" placeholder="Ví dụ: STB"></div>
+ <div class="field"><label>Khung dữ liệu</label><select id="taTimeframe"><option value="1D">Ngày (1D)</option><option value="15m">15 phút</option><option value="5m">5 phút</option><option value="1h">1 giờ</option></select></div>
+ <div class="field"><label>File nến CSV</label><input id="taCsv" type="file" accept=".csv,text/csv"></div>
+ <div class="field"><label>&nbsp;</label><button class="primary" id="taImport">Nhập CSV & phân tích</button></div>
+</div>
+<div class="mini" style="margin-top:8px">CSV cần các cột: Date, Open, High, Low, Close, Volume (có thể dùng tiếng Việt: Ngày, Mở cửa, Cao nhất, Thấp nhất, Đóng cửa, Khối lượng). Sắp xếp ngày tăng dần hoặc giảm dần đều được. Dữ liệu nên cùng một khung thời gian.</div>
+<div class="form-actions"><button id="taSample">Nạp dữ liệu mẫu minh họa</button><button id="taExport">Xuất dữ liệu nến JSON</button><span class="mini" id="taStatus">Chưa có dữ liệu kỹ thuật.</span></div>
+<div id="taSummary" class="empty">Chưa có dữ liệu OHLCV. Hãy nhập CSV lịch sử giá của một mã.</div>
+<div class="grid" id="taMetrics" style="margin-top:10px">
+ <div class="card"><div class="metric-label">MA20 / MA50</div><div class="metric" id="taMA">—</div><div class="mini" id="taMATrend">Chưa tính</div></div>
+ <div class="card"><div class="metric-label">RSI(14)</div><div class="metric" id="taRSI">—</div><div class="mini" id="taRSIText">Chưa tính</div></div>
+ <div class="card"><div class="metric-label">MACD Histogram</div><div class="metric" id="taMACD">—</div><div class="mini" id="taMACDText">Chưa tính</div></div>
+ <div class="card"><div class="metric-label">Khối lượng / TB20</div><div class="metric" id="taVolume">—</div><div class="mini" id="taVolumeText">Chưa tính</div></div>
+</div>
+<div class="divider"></div>
+<div class="two">
+ <div class="card"><div class="metric-label">Hỗ trợ gần · 20 nến</div><div class="metric" id="taSupport">—</div><div class="mini">Đáy thấp nhất trong 20 nến gần nhất</div></div>
+ <div class="card"><div class="metric-label">Kháng cự gần · 20 nến</div><div class="metric" id="taResistance">—</div><div class="mini">Đỉnh cao nhất trong 20 nến gần nhất</div></div>
+</div>
+<div class="divider"></div>
+<div class="card-head"><h2>KẾT LUẬN TỔNG HỢP · KỸ THUẬT + DÒNG TIỀN</h2><span class="tag">ĐIỂM TỔNG HỢP</span></div>
+<div id="taRecommendation" class="signal"><div><strong>CHƯA ĐỦ DỮ LIỆU</strong><small>Nhập dữ liệu kỹ thuật và snapshot dòng tiền để tổng hợp.</small></div><div class="confidence">—</div></div>
+<div class="footnote" id="taReason" style="margin-top:9px">Trọng số mặc định: kỹ thuật 65%, dòng tiền 35%. Nếu không có dữ liệu mua/bán chủ động, dòng tiền chỉ là proxy và mức tin cậy bị hạ.</div>
+
+<div class="divider"></div>
+<div class="card-head"><h2>MONEY FLOW ALERT · CẢNH BÁO DÒNG TIỀN</h2><span class="tag">MẶC ĐỊNH 30% / 5 PHÚT</span></div>
+<div class="formgrid">
+ <div class="field"><label>Ngưỡng biến động (%)</label><input id="flowThreshold" type="number" min="5" max="300" step="5" value="30"></div>
+ <div class="field"><label>Cửa sổ so sánh (phút)</label><select id="flowWindow"><option value="5" selected>5 phút</option><option value="15">15 phút</option><option value="30">30 phút</option></select></div>
+ <div class="field"><label>Loại cảnh báo</label><select id="flowDirection"><option value="both" selected>Cả tăng và giảm</option><option value="up">Chỉ dòng tiền cải thiện</option><option value="down">Chỉ dòng tiền suy yếu</option></select></div>
+ <div class="field"><label>Thông báo trên thiết bị</label><button id="flowNotifyBtn" type="button">Bật thông báo dòng tiền</button></div>
+</div>
+<div class="form-actions"><button class="primary" id="saveFlowSettings">Lưu cấu hình cảnh báo</button><span class="mini" id="flowAlertStatus">Cấu hình: tăng/giảm 30% trong 5 phút · Cả hai chiều</span></div>
+<div class="divider"></div>
+<div class="card-head"><h2>Nhật ký cảnh báo dòng tiền</h2><span class="tag" id="flowAlertCount">0 CẢNH BÁO</span></div>
+<div id="flowAlertLog" class="empty">Chưa có cảnh báo. Cần có ít nhất hai cửa sổ dữ liệu để so sánh.</div>
+<div class="footnote" style="margin-top:9px">Dòng tiền ròng = chênh lệch lũy kế mua chủ động − bán chủ động; cảnh báo so sánh hai cửa sổ liên tiếp. Đây là chỉ báo theo giao dịch chủ động nếu nguồn dữ liệu cung cấp đúng định nghĩa. Không đồng nhất với tổng mua trừ tổng bán vì mỗi giao dịch đều có cả bên mua và bên bán. Dữ liệu được lưu cục bộ trên thiết bị này.</div>
+</section>
+<section class="card section"><div class="card-head"><h2>Nhập dữ liệu / cập nhật snapshot</h2><span class="tag">MANUAL / API READY</span></div><div class="mini" style="margin-bottom:11px">Dùng để kiểm thử và nhập dữ liệu từ nguồn được cấp quyền. Khi có API VNDirect đã xác thực, connector sẽ tự điền các trường này.</div><div class="formgrid">
+<div class="field"><label>VN30F1M – giá gần nhất</label><input id="inFut" type="number" step="0.1" placeholder="Ví dụ 1328.5"></div><div class="field"><label>VN30 – chỉ số</label><input id="inVn30" type="number" step="0.1" placeholder="Ví dụ 1322.8"></div><div class="field"><label>Open Interest (OI)</label><input id="inOi" type="number" step="1" placeholder="Hợp đồng mở"></div><div class="field"><label>Volume tích lũy F1M</label><input id="inVol" type="number" step="1" placeholder="Khối lượng"></div>
+<div class="field"><label>Số mã tăng VN30 / thị trường</label><input id="inAdv" type="number" step="1" placeholder="Ví dụ 18"></div><div class="field"><label>Số mã giảm VN30 / thị trường</label><input id="inDec" type="number" step="1" placeholder="Ví dụ 10"></div><div class="field"><label>Nguồn snapshot</label><select id="inSource"><option>Nhập thủ công</option><option>VNDirect API (khi được cấp quyền)</option><option>Dữ liệu kiểm thử</option></select></div><div class="field"><label>Thời điểm snapshot</label><input id="inTime" type="datetime-local"></div></div><div class="form-actions"><button class="primary" id="saveSnap">Lưu snapshot & phân tích</button><button id="clearForm">Xóa ô nhập</button><button id="exportBtn">Xuất dữ liệu JSON</button><button id="csvBtn">Xuất CSV</button><label class="btn" for="importFile">Nhập JSON đồng bộ</label><input id="importFile" type="file" accept="application/json" hidden></div><div class="footnote" style="margin-top:10px">Để đồng bộ lịch sử giữa máy tính và điện thoại ở bản 0.2, xuất JSON trên thiết bị A rồi nhập vào thiết bị B. Mỗi thiết bị vẫn phân tích độc lập; chưa có đồng bộ nền tự động.</div></section>
+<section class="card section"><div class="card-head"><h2>Nhật ký snapshot & tín hiệu</h2><div class="actions"><button class="smallbtn" id="clearLog">Xóa lịch sử trên thiết bị này</button></div></div><div id="log" class="empty">Chưa có snapshot. Dữ liệu sẽ được lưu cục bộ trên thiết bị này.</div></section>
+<div class="two section"><section class="card"><div class="card-head"><h2>Cài đặt kết nối</h2><span class="tag">VNDirect</span></div><div class="field"><label>Trạng thái connector</label><input value="Chưa xác thực quyền WebSocket / mã hợp đồng" disabled></div><p class="footnote">Không nhập mật khẩu, OTP hoặc PIN VNDirect tại đây. Cần xác nhận với VNDirect về quyền feed, mã hợp đồng đang giao dịch, định dạng subscribe, giới hạn kết nối và quyền lưu dữ liệu. Khi được xác nhận, sẽ bật connector riêng trong backend.</p></section><section class="card"><div class="card-head"><h2>Nguyên tắc an toàn</h2></div><ul class="footnote"><li>Không tự động đặt lệnh.</li><li>Không coi OI tăng là Long tăng; phải kết hợp biến động giá.</li><li>Basis chỉ có ý nghĩa khi F1M và VN30 cùng thời điểm.</li><li>Điểm tín hiệu chưa phải xác suất dự báo đã backtest.</li><li>Không dùng dữ liệu demo để giao dịch.</li></ul></section></div>
+<div class="footer">FUTURES SIGNAL 0.5 · Mỗi thiết bị chạy độc lập · Dữ liệu lưu cục bộ · Không phải khuyến nghị đầu tư</div></div>
+<script>
+const $=id=>document.getElementById(id),KEY='futures_signal_v02_history';let history=JSON.parse(localStorage.getItem(KEY)||'[]');let latest=null;const fmt=n=>Number(n).toLocaleString('vi-VN',{maximumFractionDigits:2});const pct=(a,b)=>b?((a-b)/b*100):0;const nowLocal=()=>{let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};$('inTime').value=nowLocal();$('device').textContent=/Mobi|Android|iPhone/i.test(navigator.userAgent)?'Điện thoại':'Máy tính';
+function draw(){let c=$('chart'),x=c.getContext('2d'),w=c.width,h=c.height;x.clearRect(0,0,w,h);x.strokeStyle='#24364c';for(let i=1;i<5;i++){let y=i*h/5;x.beginPath();x.moveTo(35,y);x.lineTo(w-12,y);x.stroke()}let rows=history.slice(-40);if(!rows.length){x.fillStyle='#91a5bf';x.font='14px sans-serif';x.textAlign='center';x.fillText('Đang chờ snapshot dữ liệu',w/2,h/2);return}function line(key,color){let vals=rows.map(r=>r[key]).filter(Number.isFinite);if(vals.length<1)return;let min=Math.min(...vals),max=Math.max(...vals),range=max-min||1;x.beginPath();let count=rows.length;rows.forEach((r,i)=>{let v=r[key];if(!Number.isFinite(v))return;let px=40+i*(w-65)/Math.max(1,count-1),py=h-25-(v-min)/range*(h-55);i?x.lineTo(px,py):x.moveTo(px,py)});x.strokeStyle=color;x.lineWidth=3;x.stroke()}line('fut','#65aaff');line('vn30','#2bc993')}
+function persist(){localStorage.setItem(KEY,JSON.stringify(history));renderLog();draw();$('snapCount').textContent=history.length}
+function addSignal(s){let cls=s.score>12?'up':s.score< -12?'down':'amber';$('signal').style.background=s.score>12?'#102a29':s.score< -12?'#301923':'#2b2416';$('signal').style.borderColor=s.score>12?'#1d6551':s.score< -12?'#713347':'#745c2c';$('signalText').textContent=s.label;$('signalText').className=cls;$('signalSub').textContent=s.explain;$('confidence').textContent=(Math.abs(s.score))+'/100';$('confidence').style.color=s.score>12?'var(--green)':s.score< -12?'var(--red)':'var(--amber)';$('p15').textContent=s.score>18?'Nghiêng tăng':s.score< -18?'Nghiêng giảm':'Đi ngang / chưa rõ';$('p30').textContent=s.score>28?'Nghiêng tăng':s.score< -28?'Nghiêng giảm':'Trung tính';$('p60').textContent=s.score>38?'Tích cực':s.score< -38?'Tiêu cực':'Chưa xác nhận';$('cashAction').textContent=s.score>38?'ƯU TIÊN QUAN SÁT MUA':s.score< -38?'CÂN NHẮC GIẢM RỦI RO':'GIỮ / CHỜ XÁC NHẬN';$('cashAction').className=cls;$('reason').textContent=s.details}
+function analyze(r,prev){let score=0,parts=[],mom=prev?pct(r.fut,prev.fut):0,basis=r.fut-r.vn30,prevBasis=prev?prev.fut-prev.vn30:basis,db=basis-prevBasis;let oiDelta=prev&&prev.oi!=null&&r.oi!=null?r.oi-prev.oi:null,volDelta=prev&&prev.vol!=null&&r.vol!=null?r.vol-prev.vol:null,breadth=r.adv-r.dec;
+if(prev){score+=Math.max(-25,Math.min(25,mom*55));parts.push('Momentum F1M '+(mom>=0?'+':'')+mom.toFixed(3)+'%');score+=Math.max(-18,Math.min(18,db*1.8));parts.push('Basis thay đổi '+(db>=0?'+':'')+db.toFixed(2));}else parts.push('Chưa có snapshot trước để tính momentum');
+if(oiDelta!==null){let oisign=Math.sign(oiDelta);if(mom>0&&oisign>0)score+=8;else if(mom<0&&oisign>0)score-=8;parts.push('OI '+(oiDelta>=0?'+':'')+fmt(oiDelta)+' (không tự suy ra Long/Short)')}
+if(volDelta!==null){let volumeStrong=volDelta>0; if(volumeStrong&&Math.abs(mom)>0.03)score+=Math.sign(mom)*5;parts.push('Volume '+(volDelta>=0?'+':'')+fmt(volDelta))}
+score+=Math.max(-15,Math.min(15,breadth*1.1));parts.push('Độ rộng '+r.adv+' tăng / '+r.dec+' giảm');score=Math.round(Math.max(-100,Math.min(100,score)));
+let enough=!!prev&&r.fut>0&&r.vn30>0;let label=!enough?'CHƯA ĐỦ DỮ LIỆU':score>18?'NGHIÊNG TĂNG':score< -18?'NGHIÊNG GIẢM':'TRUNG TÍNH';return {score,label,explain:enough?'Điểm mô hình thử nghiệm · cần xác nhận bằng thị trường cơ sở':'Cần ít nhất hai snapshot hợp lệ để tính momentum',details:parts.join(' · '),mom,basis,db,oiDelta,volDelta,breadth,enough}}
+function render(r,s){$('fut').textContent=fmt(r.fut);$('vn30').textContent=fmt(r.vn30);$('basis').textContent=(s.basis>=0?'+':'')+fmt(s.basis);$('oi').textContent=r.oi==null?'—':fmt(r.oi);$('futChg').textContent=s.mom?(s.mom>=0?'+':'')+s.mom.toFixed(3)+'% so với snapshot trước':'Chưa có biến động đối chiếu';$('vn30Chg').textContent='Snapshot nhập gần nhất';$('basisDesc').textContent='Δ Basis '+(s.db>=0?'+':'')+fmt(s.db);$('oiDesc').textContent=s.oiDelta==null?'Chưa đủ hai điểm OI':'Thay đổi '+fmt(s.oiDelta);$('mom').textContent=s.enough?(s.mom*100).toFixed(3)+'%':'—';$('momState').textContent=s.enough?(s.mom>0?'Tăng':'Giảm'):'Thiếu lịch sử';$('momState').className='right '+(s.mom>0?'up':s.mom<0?'down':'');$('basis2').textContent=fmt(s.basis);$('basisState').textContent=s.basis>0?'Dương':s.basis<0?'Âm':'0';$('basisState').className='right '+(s.basis>0?'up':s.basis<0?'down':'');$('oi2').textContent=r.oi==null?'—':fmt(r.oi);$('oiState').textContent=s.oiDelta==null?'Chưa xác nhận':s.oiDelta>0?'Tăng':'Giảm';$('vol').textContent=r.vol==null?'—':fmt(r.vol);$('volState').textContent=s.volDelta==null?'Chưa xác nhận':s.volDelta>0?'Tăng':'Không tăng';$('breadth').textContent=r.adv+'/'+r.dec;$('breadthState').textContent=s.breadth>0?'Nghiêng tăng':s.breadth<0?'Nghiêng giảm':'Cân bằng';$('breadthState').className='right '+(s.breadth>0?'up':s.breadth<0?'down':'');$('source').textContent=r.source;$('updated').textContent=new Date(r.ts).toLocaleString('vi-VN');$('quality').textContent=s.enough?'Có snapshot đối chiếu':'Chưa đủ lịch sử';$('healthBar').style.width=s.enough?'65%':'25%';$('chartTag').textContent='SNAPSHOT · '+history.length;addSignal(s);$('connText').textContent=r.source==='Dữ liệu kiểm thử'?'DỮ LIỆU KIỂM THỬ':'ĐÃ CẬP NHẬT SNAPSHOT';$('conn').style.color='var(--green)';$('conn').style.background='#102a29';$('notice').innerHTML='<b>CHẾ ĐỘ '+(r.source==='Dữ liệu kiểm thử'?'KIỂM THỬ':'NHẬP SNAPSHOT')+':</b> Dữ liệu được lưu trên thiết bị này. Chưa phải luồng VNDirect realtime đã xác thực.'}
+function saveSnapshot(r){let prev=history.length?history[history.length-1]:null;let s=analyze(r,prev);let row={...r,signal:s.label,score:s.score,basis:s.basis,mom:s.mom};history.push(row);history=history.slice(-2000);latest=row;persist();render(r,s);if(s.enough&&Math.abs(s.score)>=40&&Notification.permission==='granted')new Notification('FUTURES SIGNAL · '+s.label,{body:s.details});}
+$('saveSnap').onclick=()=>{let fut=Number($('inFut').value),vn30=Number($('inVn30').value);if(!(fut>0&&vn30>0)){alert('Cần nhập giá VN30F1M và VN30 hợp lệ.');return}let r={fut,vn30,oi:$('inOi').value===''?null:Number($('inOi').value),vol:$('inVol').value===''?null:Number($('inVol').value),adv:Number($('inAdv').value||0),dec:Number($('inDec').value||0),source:$('inSource').value,ts:$('inTime').value?new Date($('inTime').value).toISOString():new Date().toISOString()};saveSnapshot(r)};
+function renderLog(){if(!history.length){$('log').className='empty';$('log').textContent='Chưa có snapshot. Dữ liệu sẽ được lưu cục bộ trên thiết bị này.';return}$('log').className='';$('log').innerHTML=history.slice().reverse().slice(0,50).map(r=>`<div class="logrow"><span class="muted">${new Date(r.ts).toLocaleTimeString('vi-VN')}</span><span><b>${r.signal}</b> · F1M ${fmt(r.fut)} · VN30 ${fmt(r.vn30)} · Basis ${fmt(r.basis)}</span><span class="right">Điểm ${r.score}</span></div>`).join('')}
+function demo(){let n=history.length,baseF=1328.5+n*.7,baseV=1322.8+n*.45;let r={fut:baseF,vn30:baseV,oi:48250+n*12,vol:12500+n*300,adv:18,dec:10,source:'Dữ liệu kiểm thử',ts:new Date().toISOString()};saveSnapshot(r);$('inFut').value=r.fut;$('inVn30').value=r.vn30;$('inOi').value=r.oi;$('inVol').value=r.vol;$('inAdv').value=r.adv;$('inDec').value=r.dec;$('inSource').value=r.source;$('inTime').value=nowLocal()}
+$('demoBtn').onclick=demo;$('clearForm').onclick=()=>document.querySelectorAll('.formgrid input').forEach(i=>i.value='');$('clearLog').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử trên thiết bị này?')){history=[];persist();location.reload()}};
+$('notifyBtn').onclick=async()=>{if(!('Notification'in window)){alert('Trình duyệt không hỗ trợ thông báo.');return}let p=await Notification.requestPermission();$('notifyBtn').textContent=p==='granted'?'✓ Đã bật cảnh báo':'Bật cảnh báo';if(p==='granted')new Notification('FUTURES SIGNAL',{body:'Đã cấp quyền thông báo trên thiết bị này.'})};
+$('exportBtn').onclick=()=>download('futures-signal-history.json',JSON.stringify({version:'0.2',exported_at:new Date().toISOString(),history},null,2),'application/json');$('csvBtn').onclick=()=>{let cols=['ts','source','fut','vn30','basis','oi','vol','adv','dec','signal','score'];let csv=[cols.join(','),...history.map(r=>cols.map(k=>JSON.stringify(r[k]??'')).join(','))].join('\n');download('futures-signal-history.csv','\ufeff'+csv,'text/csv')};function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text()),arr=Array.isArray(obj)?obj:obj.history;if(!Array.isArray(arr))throw Error('File không có lịch sử hợp lệ');let map=new Map(history.map(x=>[x.ts+'|'+x.fut+'|'+x.vn30,x]));arr.forEach(x=>map.set(x.ts+'|'+x.fut+'|'+x.vn30,x));history=[...map.values()].sort((a,b)=>new Date(a.ts)-new Date(b.ts)).slice(-2000);persist();alert('Đã nhập và gộp '+arr.length+' snapshot.')}catch(err){alert('Không đọc được file: '+err.message)}e.target.value=''};
+if(history.length){let r=history[history.length-1],s=analyze(r,history.length>1?history[history.length-2]:null);latest=r;render(r,s)}else{draw();renderLog()}
+
+// STOCK MONEY-FLOW WATCHLIST + MONEY FLOW ALERT
+const STOCK_KEY='futures_signal_v05_stocks',STOCK_HIST_KEY='futures_signal_v05_stock_history';
+const FLOW_CFG_KEY='futures_signal_v05_flow_config',FLOW_ALERT_KEY='futures_signal_v05_flow_alerts',FLOW_STATE_KEY='futures_signal_v05_flow_state';
+let stockList=JSON.parse(localStorage.getItem(STOCK_KEY)||'null')||['DCM','DXG','STB','VCG','HCM','IDC','TPB','EIB','SHB'];
+let stockHistory=JSON.parse(localStorage.getItem(STOCK_HIST_KEY)||'[]');
+let flowConfig=Object.assign({threshold:30,windowMin:5,direction:'both'},JSON.parse(localStorage.getItem(FLOW_CFG_KEY)||'{}'));
+let flowAlerts=JSON.parse(localStorage.getItem(FLOW_ALERT_KEY)||'[]');
+let flowState=JSON.parse(localStorage.getItem(FLOW_STATE_KEY)||'{}');
+let stockLatest={};
+stockHistory.forEach(x=>{if(!stockLatest[x.ticker]||new Date(x.ts)>new Date(stockLatest[x.ticker].ts))stockLatest[x.ticker]=x});
+const saveStockState=()=>{localStorage.setItem(STOCK_KEY,JSON.stringify(stockList));localStorage.setItem(STOCK_HIST_KEY,JSON.stringify(stockHistory.slice(-10000)))};
+const saveFlowState=()=>{localStorage.setItem(FLOW_CFG_KEY,JSON.stringify(flowConfig));localStorage.setItem(FLOW_ALERT_KEY,JSON.stringify(flowAlerts.slice(-500)));localStorage.setItem(FLOW_STATE_KEY,JSON.stringify(flowState))};
+function flowAssessment(r){
+ const hasAgg=r.buyValue!=null&&r.sellValue!=null,net=hasAgg?r.buyValue-r.sellValue:null;
+ let score=0,confidence=hasAgg?'Trung bình':'Thấp';
+ if(hasAgg){const total=Math.max(0.01,r.buyValue+r.sellValue);score=Math.max(-100,Math.min(100,net/total*100));if(r.turnover>0&&Math.abs(net)>r.turnover*.08)confidence='Khá';}
+ else {score=Math.max(-45,Math.min(45,(r.changePct||0)*12));if(r.turnover!=null&&r.turnover>0)score*=Math.min(1.25,Math.max(.35,r.turnover/30));}
+ let label=score>=35?'TIỀN VÀO MẠNH':score>=12?'TÍCH CỰC':score<=-35?'TIỀN RA MẠNH':score<=-12?'ÁP LỰC BÁN':'TRUNG TÍNH';
+ if(!hasAgg)label=score>=18?'GIÁ + THANH KHOẢN TÍCH CỰC':score<=-18?'GIÁ + THANH KHOẢN TIÊU CỰC':'CHƯA RÕ DÒNG TIỀN';
+ return {score,net,label,confidence,method:hasAgg?'Mua chủ động − bán chủ động':'Proxy từ % giá và GTGD'};
+}
+function renderStocks(){
+ const tbody=$('stockRows');if(!tbody)return;$('stockCount').textContent=stockList.length+' MÃ';
+ if(!stockList.length){tbody.innerHTML='<tr><td colspan="8" class="empty">Chưa có mã. Nhập mã ở phía trên để thêm.</td></tr>';return;}
+ tbody.innerHTML=stockList.map(t=>{const r=stockLatest[t];if(!r)return `<tr><td class="ticker">${t}</td><td colspan="6" class="muted">Chưa có snapshot dòng tiền</td><td><button class="smallbtn" data-remove-stock="${t}">Xóa</button></td></tr>`;
+ const f=flowAssessment(r),cls=f.score>=12?'up':f.score<=-12?'down':'amber',net=f.net==null?'Chưa có':(f.net>=0?'+':'')+fmt(f.net),bar=Math.min(100,Math.abs(f.score));
+ return `<tr><td class="ticker">${t}</td><td class="right">${r.price==null?'—':fmt(r.price)}</td><td class="right ${r.changePct>0?'up':r.changePct<0?'down':''}">${r.changePct==null?'—':(r.changePct>0?'+':'')+r.changePct.toFixed(2)+'%'}</td><td class="right">${r.turnover==null?'—':fmt(r.turnover)}</td><td class="right ${f.net>0?'up':f.net<0?'down':''}">${net}</td><td><b class="${cls}">${f.label}</b><div class="flowbar"><span style="width:${bar}%;background:${f.score>=12?'var(--green)':f.score<=-12?'var(--red)':'var(--amber)'}"></span></div></td><td>${f.confidence}${r.buyValue==null||r.sellValue==null?' · proxy':''}</td><td><button class="smallbtn" data-remove-stock="${t}">Xóa</button></td></tr>`}).join('');
+}
+function renderFlowAlerts(){
+ const el=$('flowAlertLog');$('flowAlertCount').textContent=flowAlerts.length+' CẢNH BÁO';
+ if(!flowAlerts.length){el.className='empty';el.textContent='Chưa có cảnh báo. Cần có ít nhất hai cửa sổ dữ liệu để so sánh.';return;}
+ el.className='';
+ el.innerHTML=flowAlerts.slice().reverse().slice(0,30).map(a=>`<div class="logrow"><span class="muted">${new Date(a.ts).toLocaleTimeString('vi-VN')}</span><span><b class="${a.changePct>=0?'up':'down'}">${a.ticker} · ${a.title}</b><br><span class="muted">${a.detail}</span></span><span class="right">${a.changePct>=0?'+':''}${a.changePct.toFixed(1)}%</span></div>`).join('');
+}
+function flowSamples(ticker){
+ const arr=stockHistory.filter(x=>x.ticker===ticker&&x.buyValue!=null&&x.sellValue!=null).sort((a,b)=>new Date(a.ts)-new Date(b.ts));
+ const samples=[];
+ for(let i=1;i<arr.length;i++){
+  const prev=arr[i-1],cur=arr[i],dt=new Date(cur.ts).getTime()-new Date(prev.ts).getTime();
+  if(!(dt>0)||dt>10*60*1000)continue;
+  const db=Number(cur.buyValue)-Number(prev.buyValue),ds=Number(cur.sellValue)-Number(prev.sellValue);
+  if(db<0||ds<0)continue;
+  samples.push({ts:new Date(cur.ts).getTime(),net:db-ds,gross:db+ds});
+ }
+ return samples;
+}
+function evaluateMoneyFlowAlerts(ticker){
+ const samples=flowSamples(ticker),w=flowConfig.windowMin*60*1000,now=Date.now();
+ const current=samples.filter(x=>x.ts>now-w&&x.ts<=now),previous=samples.filter(x=>x.ts>now-2*w&&x.ts<=now-w);
+ if(current.length<2||previous.length<2)return;
+ const currentNet=current.reduce((s,x)=>s+x.net,0),previousNet=previous.reduce((s,x)=>s+x.net,0),base=Math.abs(previousNet);
+ if(base<0.1)return;
+ const changePct=(currentNet-previousNet)/base*100;
+ if(Math.abs(changePct)<Number(flowConfig.threshold))return;
+ if(flowConfig.direction==='up'&&changePct<0)return;
+ if(flowConfig.direction==='down'&&changePct>0)return;
+ const kind=changePct>0?'up':'down',stateKey=ticker+'|'+kind,last=Number(flowState[stateKey]||0);
+ if(now-last<w)return;
+ let title;
+ if(changePct>0)title=currentNet>0?'DÒNG TIỀN ĐẢO CHIỀU TÍCH CỰC':'DÒNG TIỀN CẢI THIỆN';
+ else title=currentNet<0?'DÒNG TIỀN ĐẢO CHIỀU TIÊU CỰC':'DÒNG TIỀN SUY YẾU';
+ const a={ticker,title,kind,changePct,currentNet,previousNet,windowMin:flowConfig.windowMin,ts:new Date(now).toISOString(),detail:`Net ${fmt(previousNet)} → ${fmt(currentNet)} tỷ trong hai cửa sổ ${flowConfig.windowMin} phút liền nhau.`};
+ flowAlerts.push(a);flowAlerts=flowAlerts.slice(-500);flowState[stateKey]=now;saveFlowState();renderFlowAlerts();
+ if('Notification'in window&&Notification.permission==='granted'){try{new Notification(`FUTURES SIGNAL · ${ticker}`,{body:`${title}: ${changePct>0?'+':''}${changePct.toFixed(1)}%. ${a.detail}`})}catch(e){}}
+}
+function runFlowAlerts(ticker){if(ticker)evaluateMoneyFlowAlerts(ticker);else stockList.forEach(evaluateMoneyFlowAlerts);}
+function applyFlowConfigToUI(){
+ $('flowThreshold').value=flowConfig.threshold;$('flowWindow').value=String(flowConfig.windowMin);$('flowDirection').value=flowConfig.direction;
+ $('flowAlertStatus').textContent=`Cấu hình: biến động ${flowConfig.threshold}% trong ${flowConfig.windowMin} phút · ${flowConfig.direction==='both'?'Cả tăng và giảm':flowConfig.direction==='up'?'Chỉ cải thiện':'Chỉ suy yếu'}`;
+}
+function addStockTicker(){const t=$('stockTicker').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!t){alert('Nhập mã cổ phiếu.');return}if(!stockList.includes(t)){stockList.push(t);saveStockState();renderStocks()}$('stockTicker').value='';}
+$('addTicker').onclick=addStockTicker;
+$('stockTicker').addEventListener('keydown',e=>{if(e.key==='Enter')addStockTicker()});
+$('stockRows').addEventListener('click',e=>{const b=e.target.closest('[data-remove-stock]');if(!b)return;const t=b.dataset.removeStock;if(confirm('Xóa '+t+' khỏi danh sách theo dõi? Lịch sử đã lưu vẫn được giữ.')){stockList=stockList.filter(x=>x!==t);saveStockState();renderStocks()}});
+$('saveStock').onclick=()=>{
+ const t=$('stockTicker').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!t){alert('Nhập mã cổ phiếu trước khi lưu snapshot.');return}
+ const num=id=>$(id).value.trim()===''?null:Number($(id).value);
+ const r={ticker:t,price:num('stockPrice'),changePct:num('stockChange'),volume:num('stockVolume'),turnover:num('stockTurnover'),buyValue:num('stockBuy'),sellValue:num('stockSell'),foreignNet:num('stockForeign'),ts:new Date().toISOString(),source:'Nhập thủ công'};
+ if(r.price==null&&r.changePct==null&&r.turnover==null&&r.buyValue==null&&r.sellValue==null){alert('Nhập ít nhất giá, % thay đổi, giá trị giao dịch hoặc mua/bán chủ động.');return}
+ if(r.buyValue!=null&&r.sellValue!=null)r.netAggressor=r.buyValue-r.sellValue;
+ stockList=[...new Set([...stockList,t])];stockHistory.push(r);stockHistory=stockHistory.slice(-10000);stockLatest[t]=r;saveStockState();renderStocks();runFlowAlerts(t);alert('Đã lưu snapshot dòng tiền '+t+'.');
+};
+$('saveFlowSettings').onclick=()=>{
+ const threshold=Number($('flowThreshold').value),windowMin=Number($('flowWindow').value),direction=$('flowDirection').value;
+ if(!(threshold>=5&&threshold<=300)){alert('Ngưỡng cảnh báo phải từ 5% đến 300%.');return}
+ if(![5,15,30].includes(windowMin)){alert('Khoảng so sánh không hợp lệ.');return}
+ flowConfig={threshold,windowMin,direction};saveFlowState();applyFlowConfigToUI();alert('Đã lưu cấu hình Money Flow Alert.');
+};
+$('flowNotifyBtn').onclick=async()=>{
+ if(!('Notification'in window)){alert('Trình duyệt này không hỗ trợ thông báo.');return}
+ if(!window.isSecureContext){alert('Thông báo trình duyệt cần HTTPS hoặc localhost. Khi mở ứng dụng qua mạng LAN bằng HTTP, hãy triển khai HTTPS để bật thông báo.');return}
+ const p=await Notification.requestPermission();
+ $('flowNotifyBtn').textContent=p==='granted'?'✓ Đã bật thông báo dòng tiền':'Bật thông báo dòng tiền';
+ if(p==='granted')new Notification('FUTURES SIGNAL',{body:'Đã bật thông báo Money Flow Alert trên thiết bị này.'});
+};
+$('exportStocks').onclick=()=>download('futures-signal-stock-watchlist.json',JSON.stringify({version:'0.5',watchlist:stockList,stockHistory,flowConfig,flowAlerts},null,2),'application/json');
+applyFlowConfigToUI();renderStocks();renderFlowAlerts();
+
+
+// TECHNICAL ANALYSIS MODULE 0.5
+const TA_KEY='futures_signal_v05_technical';
+let taStore=JSON.parse(localStorage.getItem(TA_KEY)||'{}');
+let taCurrent=null;
+function taNorm(s){return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[\s_\-()]/g,'')}
+function taParseCSV(text){
+ const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(x=>x.trim());
+ if(lines.length<3)throw Error('CSV cần ít nhất 2 dòng dữ liệu và 1 dòng tiêu đề.');
+ const delim=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?';':',';
+ const parseLine=line=>{let out=[],cur='',q=false;for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}else if(c===delim&&!q){out.push(cur.trim());cur=''}else cur+=c}out.push(cur.trim());return out};
+ const heads=parseLine(lines[0]).map(taNorm);
+ const find=names=>heads.findIndex(x=>names.includes(x));
+ const ix={date:find(['date','datetime','time','ngay','thoigian']),open:find(['open','openprice','mocua']),high:find(['high','highprice','caonhat']),low:find(['low','lowprice','thapnhat']),close:find(['close','closeprice','dongcua','giadongcua']),volume:find(['volume','vol','khoiluong','kl'])};
+ if(['open','high','low','close','volume'].some(k=>ix[k]<0))throw Error('Thiếu cột bắt buộc. Cần Open, High, Low, Close, Volume.');
+ const rows=lines.slice(1).map((line,i)=>{const a=parseLine(line);const n=k=>Number(String(a[ix[k]]||'').replace(/\s/g,'').replace(',','.'));return {date:ix.date>=0?a[ix.date]||String(i):String(i),open:n('open'),high:n('high'),low:n('low'),close:n('close'),volume:n('volume')}}).filter(x=>[x.open,x.high,x.low,x.close,x.volume].every(Number.isFinite)&&x.close>0);
+ const dateVal=s=>{let t=Date.parse(s);if(Number.isFinite(t))return t;const m=String(s).match(/^(\\d{1,2})[\\/-](\\d{1,2})[\\/-](\\d{4})$/);return m?new Date(Number(m[3]),Number(m[2])-1,Number(m[1])).getTime():NaN};rows.sort((a,b)=>{const da=dateVal(a.date),db=dateVal(b.date);return Number.isFinite(da)&&Number.isFinite(db)?da-db:0});
+ if(rows.length<20)throw Error('Cần ít nhất 20 nến hợp lệ để tính MA20/RSI/MACD.');
+ return rows;
+}
+function taSMA(vals,n){if(vals.length<n)return null;return vals.slice(-n).reduce((a,b)=>a+b,0)/n}
+function taEMA(vals,n){if(vals.length<n)return null;const k=2/(n+1);let e=vals.slice(0,n).reduce((a,b)=>a+b,0)/n;for(let i=n;i<vals.length;i++)e=vals[i]*k+e*(1-k);return e}
+function taRSI(vals,n=14){if(vals.length<n+1)return null;let gain=0,loss=0;for(let i=vals.length-n;i<vals.length;i++){const d=vals[i]-vals[i-1];if(d>0)gain+=d;else loss-=d;}if(loss===0)return 100;return 100-100/(1+(gain/n)/(loss/n))}
+function taCalculate(rows){
+ const c=rows.map(x=>x.close),v=rows.map(x=>x.volume),last=rows[rows.length-1],ma20=taSMA(c,20),ma50=taSMA(c,50),rsi=taRSI(c,14);
+ const ema12=taEMA(c,12),ema26=taEMA(c,26),macd=ema12!=null&&ema26!=null?ema12-ema26:null;
+ // MACD signal line calculated over historical EMA12-EMA26 series
+ const k12=2/13,k26=2/27;let e12=c.slice(0,12).reduce((a,b)=>a+b,0)/12,e26=c.slice(0,26).reduce((a,b)=>a+b,0)/26;const macdSeries=[];
+ for(let i=26;i<c.length;i++){if(i>=12)e12=c[i]*k12+e12*(1-k12);e26=c[i]*k26+e26*(1-k26);macdSeries.push(e12-e26)}
+ const sig=taEMA(macdSeries,9),hist=macd!=null&&sig!=null?macd-sig:null;
+ const vol20=taSMA(v,20),volRatio=vol20?last.volume/vol20:null,range=rows.slice(-20);
+ return {count:rows.length,last,ma20,ma50,rsi,macd,hist,vol20,volRatio,support:Math.min(...range.map(x=>x.low)),resistance:Math.max(...range.map(x=>x.high))};
+}
+function taScore(m){
+ let score=0,parts=[];
+ if(m.ma20!=null){if(m.last.close>m.ma20){score+=18;parts.push('Giá trên MA20 (+)')}else{score-=18;parts.push('Giá dưới MA20 (−)')}}
+ if(m.ma50!=null){if(m.last.close>m.ma50){score+=18;parts.push('Giá trên MA50 (+)')}else{score-=18;parts.push('Giá dưới MA50 (−)')}}
+ if(m.ma20!=null&&m.ma50!=null){if(m.ma20>m.ma50){score+=15;parts.push('MA20 trên MA50 (+)')}else{score-=15;parts.push('MA20 dưới MA50 (−)')}}
+ if(m.rsi!=null){if(m.rsi>=55&&m.rsi<70){score+=15;parts.push('RSI tích cực (+)')}else if(m.rsi>=70){score-=5;parts.push('RSI quá mua, thận trọng')}else if(m.rsi<30){score+=5;parts.push('RSI quá bán, có thể hồi kỹ thuật')}else if(m.rsi<45){score-=12;parts.push('RSI yếu (−)')}}
+ if(m.hist!=null){if(m.hist>0){score+=17;parts.push('MACD histogram dương (+)')}else{score-=17;parts.push('MACD histogram âm (−)')}}
+ if(m.volRatio!=null){if(m.volRatio>=1.5&&m.last.close>(m.ma20||0)){score+=12;parts.push('Khối lượng xác nhận tăng (+)')}else if(m.volRatio>=1.5&&m.last.close<(m.ma20||0)){score-=12;parts.push('Khối lượng lớn khi giá yếu (−)')}}
+ return {score:Math.max(-100,Math.min(100,score)),parts};
+}
+function taRender(){
+ const ticker=($('taTicker').value||'').trim().toUpperCase(),entry=taStore[ticker];
+ if(!entry){$('taSummary').className='empty';$('taSummary').textContent='Chưa có dữ liệu kỹ thuật cho '+(ticker||'mã này')+'. Nhập CSV OHLCV để phân tích.';return}
+ const m=taCalculate(entry.rows),s=taScore(m);taCurrent={ticker,entry,m,s};
+ $('taStatus').textContent=`${ticker}: ${m.count} nến · ${entry.timeframe} · cập nhật ${new Date(entry.updatedAt).toLocaleString('vi-VN')}`;
+ $('taSummary').className='mini';$('taSummary').innerHTML=`<b>${ticker}</b> · Giá đóng cửa gần nhất: <b>${fmt(m.last.close)}</b> · Điểm kỹ thuật: <b class="${s.score>=15?'up':s.score<=-15?'down':'amber'}">${s.score>0?'+':''}${s.score}/100</b>`;
+ $('taMA').textContent=(m.ma20?fmt(m.ma20):'—')+' / '+(m.ma50?fmt(m.ma50):'Chưa đủ 50 nến');
+ $('taMATrend').textContent=m.ma20!=null&&m.ma50!=null?(m.ma20>m.ma50?'MA20 > MA50 · xu hướng tích cực':'MA20 < MA50 · xu hướng yếu'):'Cần thêm dữ liệu';
+ $('taRSI').textContent=m.rsi==null?'—':m.rsi.toFixed(1);$('taRSIText').textContent=m.rsi==null?'Chưa đủ nến':m.rsi>=70?'Quá mua':m.rsi<=30?'Quá bán':m.rsi>=50?'Động lượng tích cực':'Động lượng yếu';
+ $('taMACD').textContent=m.hist==null?'—':(m.hist>0?'+':'')+m.hist.toFixed(4);$('taMACDText').textContent=m.hist==null?'Cần ít nhất 35 nến':m.hist>0?'Động lượng MACD dương':'Động lượng MACD âm';
+ $('taVolume').textContent=m.volRatio==null?'—':m.volRatio.toFixed(2)+'x';$('taVolumeText').textContent=m.volRatio==null?'Chưa đủ dữ liệu':m.volRatio>=1.5?'Thanh khoản đột biến':m.volRatio<.7?'Thanh khoản thấp':'Gần mức trung bình';
+ $('taSupport').textContent=fmt(m.support);$('taResistance').textContent=fmt(m.resistance);
+ const snap=stockLatest[ticker],f=snap?flowAssessment(snap):null;
+ const flowScore=f?f.score:0,combined=f?s.score*.65+flowScore*.35:s.score,hasEnough=m.count>=35;
+ let verdict='CHỜ XÁC NHẬN',desc='Các tín hiệu chưa đồng thuận; tránh mua đuổi và chờ thêm xác nhận.',color='amber';
+ if(!hasEnough){verdict='CHƯA ĐỦ DỮ LIỆU';desc='Cần tối thiểu 35 nến để tính MACD ổn định; MA50 cần 50 nến.'}
+ else if(combined>=45){verdict='ƯU TIÊN THEO DÕI MUA';desc='Xu hướng kỹ thuật và dòng tiền nghiêng tích cực. Chờ điểm vào, không mua chỉ vì điểm số.';color='up'}
+ else if(combined>=18){verdict='GIỮ / CHỜ ĐIỂM MUA';desc='Tín hiệu hơi tích cực nhưng chưa đủ mạnh để xác nhận giải ngân.';color='up'}
+ else if(combined<=-40){verdict='CẢNH BÁO GIẢM TỶ TRỌNG';desc='Xu hướng và/hoặc dòng tiền đang bất lợi. Kiểm tra hỗ trợ và kế hoạch quản trị rủi ro.';color='down'}
+ else if(combined<=-18){verdict='TRÁNH MUA MỚI';desc='Động lượng yếu; chờ giá và dòng tiền cải thiện trước khi giải ngân.';color='down'}
+ $('taRecommendation').innerHTML=`<div><strong class="${color}">${verdict}</strong><small>${desc}</small><small>Điểm kỹ thuật ${s.score.toFixed(0)}/100 · ${f?'Điểm dòng tiền '+flowScore.toFixed(0)+'/100':'Chưa có snapshot dòng tiền cho mã này'} · Tổng hợp ${combined.toFixed(0)}/100</small></div><div class="confidence">${hasEnough?Math.round(Math.abs(combined))+'/100':'—'}</div>`;
+ $('taReason').textContent='Cơ sở: '+s.parts.join(' · ')+(f?' · Dòng tiền: '+f.label+' ('+f.method+')':' · Chưa có dữ liệu dòng tiền, kết luận chỉ dựa trên kỹ thuật. Nếu chỉ có proxy giá/GTGD, độ tin cậy thấp hơn.');
+}
+$('taImport').onclick=async()=>{
+ const ticker=$('taTicker').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');const file=$('taCsv').files[0];
+ if(!ticker){alert('Nhập mã cổ phiếu cần phân tích.');return}if(!file){alert('Chọn file CSV OHLCV.');return}
+ try{const rows=taParseCSV(await file.text());taStore[ticker]={rows,timeframe:$('taTimeframe').value,updatedAt:new Date().toISOString()};localStorage.setItem(TA_KEY,JSON.stringify(taStore));stockList=[...new Set([...stockList,ticker])];saveStockState();renderStocks();taRender();alert('Đã nhập '+rows.length+' nến cho '+ticker+'.')}catch(e){alert('Không nhập được CSV: '+e.message)}
+};
+$('taTicker').addEventListener('change',taRender);
+$('taSample').onclick=()=>{
+ const ticker=($('taTicker').value||'STB').trim().toUpperCase();$('taTicker').value=ticker;
+ let rows=[],p=30;for(let i=0;i<70;i++){const drift=(Math.sin(i/5)*.18)+.055+(i>50?-.07:0),o=p,c=Math.max(5,p+drift),h=Math.max(o,c)+.25,l=Math.min(o,c)-.2;p=c;rows.push({date:`2026-${String(9+Math.floor(i/30)).padStart(2,'0')}-${String(i%28+1).padStart(2,'0')}`,open:o,high:h,low:l,close:c,volume:1000000+Math.round(350000*Math.sin(i/3)+i*5000)})}
+ taStore[ticker]={rows,timeframe:'1D',updatedAt:new Date().toISOString(),sample:true};localStorage.setItem(TA_KEY,JSON.stringify(taStore));taRender();alert('Đã nạp dữ liệu minh họa, không phải dữ liệu thị trường thật.');
+};
+$('taExport').onclick=()=>download('futures-signal-technical-data.json',JSON.stringify({version:'0.6',technical:taStore},null,2),'application/json');
+if(Object.keys(taStore).length){$('taTicker').value=Object.keys(taStore)[0];taRender();}
+
+
+// PWA install support: Chrome/Edge install prompt; iPhone uses Safari Share > Add to Home Screen.
+let deferredInstallPrompt=null;
+const installBtn=document.getElementById('installGuideBtn');
+const installHelp=document.getElementById('installHelp');
+const closeInstall=()=>installHelp.classList.remove('show');
+installBtn?.addEventListener('click',async()=>{
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  if(deferredInstallPrompt && !isIOS){
+    deferredInstallPrompt.prompt();
+    try{await deferredInstallPrompt.userChoice;}catch(e){}
+    deferredInstallPrompt=null;
+  }else{
+    installHelp.classList.add('show');
+  }
+});
+document.getElementById('closeInstallHelp')?.addEventListener('click',closeInstall);
+installHelp?.addEventListener('click',e=>{if(e.target===installHelp)closeInstall();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape')closeInstall();});
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();deferredInstallPrompt=e;
+  if(installBtn)installBtn.textContent='Cài ứng dụng';
+});
+window.addEventListener('appinstalled',()=>{
+  if(installBtn)installBtn.textContent='Đã cài ứng dụng';
+});
+if(window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone){
+  if(installBtn)installBtn.textContent='Đang dùng ứng dụng';
+}
+if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(err=>console.warn('PWA service worker:',err)));
+}
+
+</script></body></html>
