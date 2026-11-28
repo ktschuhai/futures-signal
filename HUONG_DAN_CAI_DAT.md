@@ -1,4 +1,4 @@
-# Hướng dẫn đưa FUTURES SIGNAL 0.6 lên mạng miễn phí
+# Hướng dẫn đưa FUTURES SIGNAL 0.7 lên mạng miễn phí
 
 ## Chuẩn bị
 - Cần tài khoản GitHub.
