@@ -1,30 +1,27 @@
-# FUTURES SIGNAL 0.8
+# FUTURES SIGNAL 0.9
 
-## Nâng cấp watchlist
-- Tìm kiếm nhanh trong danh mục theo mã.
-- Chọn từng mã hoặc chọn tất cả.
-- Bỏ chọn và xóa nhiều mã cùng lúc.
-- Xóa một mã trực tiếp trên từng dòng.
-- Danh mục vẫn lưu riêng trên từng thiết bị trong localStorage.
-- Lịch sử snapshot đã lưu không bị xóa khi bỏ mã khỏi watchlist.
-- Giữ lại các chức năng dòng tiền, cảnh báo và phân tích kỹ thuật của 0.6.
+## What's new
+- Carries forward the 0.8 watchlist management and ticker autocomplete.
+- Updates the connection panel to SSI FastConnect V3.
+- Clearly shows that SSI Market Data approval is pending; no live data is fabricated.
+- Keeps local device storage and PWA update behavior.
+- Backend health endpoints report `pending_provider_approval` until the SSI entitlement and protocol are confirmed.
 
-## Dữ liệu thị trường và FireAnt
-Bản 0.8 này **chưa bật kết nối dữ liệu thị trường tự động từ FireAnt**. Tài liệu API công khai FireAnt mô tả OAuth2, nhưng không đủ căn cứ trong bản triển khai này để xác nhận quyền tài khoản FREE đối với feed giá realtime, dữ liệu phái sinh, nến intraday và Order Flow. Không nhúng mật khẩu/token vào frontend và không dùng endpoint không được xác nhận.
-Bước tích hợp FireAnt cần xác minh chính thức các endpoint, scope, quyền gói FREE, CORS, giới hạn gọi và điều khoản sử dụng. App không giả lập dữ liệu thật.
+## SSI connection status
+The user has submitted a FastConnect V3 experience request. This build does **not** contain a working SSI connector yet. Implementation requires SSI to confirm:
+1. Market Data entitlement for the user's account/application.
+2. REST/WebSocket authentication and subscription protocol.
+3. VN30F1M active contract symbol and index/stock subscription codes.
+4. Permitted fields (including bid/ask, trades, volume, OI where applicable), data delay, quotas and usage terms.
+5. Whether the service and required market-data rights are free.
 
-## Cài đặt
-Xem `HUONG_DAN_CAI_DAT.md`. Bản PWA được host tĩnh trên HTTPS. Để cập nhật trên GitHub Pages, upload các file bản mới vào repository hiện tại và commit; không cần tạo repository mới.
+After SSI replies, implement the connector in the backend using the official current documentation. Never place API Secret, password, OTP or PIN in the public static frontend or GitHub repository. Keep secrets in backend environment variables. Do not enable order/trading scopes.
 
-## Lưu ý
-- Mỗi thiết bị lưu danh mục riêng; không tự đồng bộ watchlist giữa iPhone và máy tính.
-- Tín hiệu là heuristic, không phải xác suất sinh lời đã kiểm định.
+## Deploy
+Upload the contents of `FuturesSignal_MVP` to the existing GitHub repository and commit. Keep the existing repository and GitHub Pages URL. After deployment, hard-refresh with Ctrl+F5. Existing local browser storage is preserved; do not clear site data.
 
-
-## Nâng cấp 0.8
-- Gợi ý mã cổ phiếu tự động khi nhập ký tự đầu tiên.
-- Danh sách gợi ý sắp theo mức độ phổ biến tham khảo; tối đa 12 kết quả.
-- Chọn mã trong danh sách sẽ thêm nhanh vào watchlist.
-- Hỗ trợ phím mũi tên, Enter và Escape.
-- Vẫn cho phép nhập mã ngoài danh sách gợi ý.
-- Danh sách phổ biến là danh mục tham khảo được tích hợp sẵn, chưa phải bảng xếp hạng thanh khoản realtime.
+## Important limitations
+- GitHub Pages serves a static frontend; it cannot securely hold API secrets or run a persistent WebSocket backend.
+- The live connector will require a backend host reachable over HTTPS/WSS. A free hosting option can be evaluated after SSI confirms access and terms; no paid service is assumed.
+- Desktop and iPhone local data remain device-specific unless a separate sync design is implemented.
+- The application does not place orders and does not treat demo/manual snapshots as realtime market data.

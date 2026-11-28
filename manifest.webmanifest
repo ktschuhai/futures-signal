@@ -8,7 +8,7 @@
   "orientation": "any",
   "background_color": "#07111f",
   "theme_color": "#08111f",
-  "description": "FUTURES SIGNAL 0.7 - quản lý watchlist và phân tích cổ phiếu",
+  "description": "FUTURES SIGNAL 0.9 - chuẩn bị kết nối SSI FastConnect V3",
   "icons": [
     {
       "src": "icons/icon-192.png",
