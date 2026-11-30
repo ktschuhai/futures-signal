@@ -6,9 +6,9 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#07111f",
-  "theme_color": "#08111f",
-  "description": "FUTURES SIGNAL 0.9 - chuẩn bị kết nối SSI FastConnect V3",
+  "background_color": "#f3f5f8",
+  "theme_color": "#ffffff",
+  "description": "FUTURES SIGNAL 1.0 - giao diện thích ứng desktop, tablet và mobile",
   "icons": [
     {
       "src": "icons/icon-192.png",

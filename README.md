@@ -1,27 +1,17 @@
-# FUTURES SIGNAL 0.9
+# FUTURES SIGNAL 1.0
 
-## What's new
-- Carries forward the 0.8 watchlist management and ticker autocomplete.
-- Updates the connection panel to SSI FastConnect V3.
-- Clearly shows that SSI Market Data approval is pending; no live data is fabricated.
-- Keeps local device storage and PWA update behavior.
-- Backend health endpoints report `pending_provider_approval` until the SSI entitlement and protocol are confirmed.
+## Cập nhật giao diện
+- Chuyển sang giao diện sáng lấy cảm hứng từ phong cách VNDirect: nền trắng, điểm nhấn cam, xanh tăng và đỏ giảm.
+- Responsive cho desktop, tablet/iPad và điện thoại/iPhone; hỗ trợ xoay ngang/dọc.
+- Bố cục bảng giá có cuộn ngang trên màn hình nhỏ thay vì làm vỡ trang.
+- Giữ nguyên logic và localStorage của bản 0.9: watchlist, ticker autocomplete, cảnh báo và dữ liệu đã lưu trên từng thiết bị.
+- Tăng phiên bản cache PWA để thiết bị nhận bản cập nhật mới.
 
-## SSI connection status
-The user has submitted a FastConnect V3 experience request. This build does **not** contain a working SSI connector yet. Implementation requires SSI to confirm:
-1. Market Data entitlement for the user's account/application.
-2. REST/WebSocket authentication and subscription protocol.
-3. VN30F1M active contract symbol and index/stock subscription codes.
-4. Permitted fields (including bid/ask, trades, volume, OI where applicable), data delay, quotas and usage terms.
-5. Whether the service and required market-data rights are free.
+## Trạng thái dữ liệu
+Bản 1.0 này mới cập nhật giao diện và khả năng thích ứng màn hình. Chưa tích hợp connector DNSE Production và chưa xác minh dữ liệu realtime. Không nhập API Key/Secret vào frontend hoặc GitHub. Không có dữ liệu thật thì ứng dụng phải tiếp tục hiển thị trạng thái chưa kết nối; dữ liệu minh họa chỉ dùng khi người dùng chủ động chọn.
 
-After SSI replies, implement the connector in the backend using the official current documentation. Never place API Secret, password, OTP or PIN in the public static frontend or GitHub repository. Keep secrets in backend environment variables. Do not enable order/trading scopes.
+## Cài đặt / cập nhật
+Tải ZIP, giải nén và tải **toàn bộ nội dung bên trong thư mục FuturesSignal_MVP** lên repository GitHub Pages hiện tại (ghi đè file cũ), sau đó Commit. Không tạo repository mới, không xóa dữ liệu trang web/localStorage. Trên máy tính nhấn Ctrl+F5; trên iPhone đóng PWA rồi mở lại sau khi service worker cập nhật.
 
-## Deploy
-Upload the contents of `FuturesSignal_MVP` to the existing GitHub repository and commit. Keep the existing repository and GitHub Pages URL. After deployment, hard-refresh with Ctrl+F5. Existing local browser storage is preserved; do not clear site data.
-
-## Important limitations
-- GitHub Pages serves a static frontend; it cannot securely hold API secrets or run a persistent WebSocket backend.
-- The live connector will require a backend host reachable over HTTPS/WSS. A free hosting option can be evaluated after SSI confirms access and terms; no paid service is assumed.
-- Desktop and iPhone local data remain device-specific unless a separate sync design is implemented.
-- The application does not place orders and does not treat demo/manual snapshots as realtime market data.
+## Kiến trúc thiết bị
+PWA có thể cài riêng trên Windows, iPhone và iPad; localStorage của mỗi thiết bị độc lập. Backend chạy trên máy Windows chỉ phục vụ khi máy đang bật và không tự động cung cấp dữ liệu cho iPhone/iPad khi máy tắt. Phần kết nối Production đa thiết bị cần thiết kế backend/API an toàn riêng; bản này chưa triển khai phần đó.

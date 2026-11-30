@@ -1,28 +1,13 @@
-# Hướng dẫn đưa FUTURES SIGNAL 0.7 lên mạng miễn phí
+# HƯỚNG DẪN CẬP NHẬT FUTURES SIGNAL 1.0
 
-## Chuẩn bị
-- Cần tài khoản GitHub.
-- Giải nén `FuturesSignal_0.6.zip`.
-- Mở thư mục `FuturesSignal_0.6/FuturesSignal_MVP`.
+1. Giải nén `FuturesSignal_1.0.zip`.
+2. Mở thư mục `FuturesSignal_MVP` bên trong.
+3. Vào repository GitHub Pages hiện tại `ktschuhai/futures-signal`.
+4. Chọn Add file → Upload files.
+5. Kéo **toàn bộ file và thư mục nằm bên trong `FuturesSignal_MVP`** vào GitHub (không kéo thư mục cha, không tải ZIP lên).
+6. Chọn Commit changes để ghi đè bản cũ.
+7. Trên Windows mở trang và nhấn Ctrl+F5. Trên iPhone/iPad đóng ứng dụng PWA hoàn toàn, mở lại khi có mạng và chờ service worker cập nhật.
 
-## Upload
-Tạo repository public tên `futures-signal`. Upload các file và thư mục con bên trong `FuturesSignal_MVP` trực tiếp vào thư mục gốc của repository. Không upload thư mục cha `FuturesSignal_0.6` như một tầng thừa.
+Không xóa dữ liệu trang web, không xóa localStorage và không tạo repository mới. Watchlist và dữ liệu cục bộ hiện tại được giữ nguyên cùng origin GitHub Pages.
 
-Cấu trúc gốc trên GitHub cần có:
-- `index.html`
-- `manifest.webmanifest`
-- `sw.js`
-- `icons/`
-- các file còn lại
-
-## Bật GitHub Pages
-Repository → Settings → Pages → Build and deployment:
-- Source: Deploy from a branch
-- Branch: `main`
-- Folder: `/ (root)`
-- Save
-
-Sau khi GitHub Pages cấp URL HTTPS, mở URL đó bằng Safari trên iPhone để thêm vào màn hình chính. Trên Windows dùng Chrome/Edge để cài.
-
-## Lưu ý
-GitHub Pages miễn phí cho trang tĩnh theo điều kiện của GitHub; repository public làm mã nguồn hiển thị công khai. Không upload secret/token/mật khẩu. Bản này chưa có feed thị trường tự động; triển khai PWA không tự tạo quyền truy cập dữ liệu FireAnt/VNDirect.
+Lưu ý: bản 1.0 cập nhật giao diện sáng và responsive; chưa có kết nối DNSE Production. Không dán API Key/Secret vào file frontend hoặc GitHub.
