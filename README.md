@@ -1,17 +1,18 @@
-# FUTURES SIGNAL 1.0
+# FUTURES SIGNAL 1.3 – GitHub Pages PWA
 
-## Cập nhật giao diện
-- Chuyển sang giao diện sáng lấy cảm hứng từ phong cách VNDirect: nền trắng, điểm nhấn cam, xanh tăng và đỏ giảm.
-- Responsive cho desktop, tablet/iPad và điện thoại/iPhone; hỗ trợ xoay ngang/dọc.
-- Bố cục bảng giá có cuộn ngang trên màn hình nhỏ thay vì làm vỡ trang.
-- Giữ nguyên logic và localStorage của bản 0.9: watchlist, ticker autocomplete, cảnh báo và dữ liệu đã lưu trên từng thiết bị.
-- Tăng phiên bản cache PWA để thiết bị nhận bản cập nhật mới.
+Bản phát hành giao diện thống nhất cho Windows, iPhone và iPad, kế thừa watchlist/lưu trữ cục bộ từ nhánh 1.2.
 
-## Trạng thái dữ liệu
-Bản 1.0 này mới cập nhật giao diện và khả năng thích ứng màn hình. Chưa tích hợp connector DNSE Production và chưa xác minh dữ liệu realtime. Không nhập API Key/Secret vào frontend hoặc GitHub. Không có dữ liệu thật thì ứng dụng phải tiếp tục hiển thị trạng thái chưa kết nối; dữ liệu minh họa chỉ dùng khi người dùng chủ động chọn.
+## Điểm mới
+- Bảng giá phong cách VNDirect với header ghi tối, chữ trắng.
+- Màu tăng xanh, giảm đỏ, đứng giá ghi; màu cam chỉ dùng làm điểm nhấn.
+- Responsive desktop/tablet/mobile.
+- Service worker cache `futures-signal-v13` để thiết bị nhận bản cập nhật.
+- Giữ mã nguồn backend Windows trong gói để thử nghiệm cục bộ; GitHub Pages chỉ host file tĩnh.
 
-## Cài đặt / cập nhật
-Tải ZIP, giải nén và tải **toàn bộ nội dung bên trong thư mục FuturesSignal_MVP** lên repository GitHub Pages hiện tại (ghi đè file cũ), sau đó Commit. Không tạo repository mới, không xóa dữ liệu trang web/localStorage. Trên máy tính nhấn Ctrl+F5; trên iPhone đóng PWA rồi mở lại sau khi service worker cập nhật.
+## Triển khai GitHub Pages
+Upload toàn bộ nội dung trong thư mục này vào repo `ktschuhai/futures-signal` (không upload file `.env`, không tạo repo mới), sau đó Commit changes. Mở PWA và refresh để nhận bản mới.
 
-## Kiến trúc thiết bị
-PWA có thể cài riêng trên Windows, iPhone và iPad; localStorage của mỗi thiết bị độc lập. Backend chạy trên máy Windows chỉ phục vụ khi máy đang bật và không tự động cung cấp dữ liệu cho iPhone/iPad khi máy tắt. Phần kết nối Production đa thiết bị cần thiết kế backend/API an toàn riêng; bản này chưa triển khai phần đó.
+## Giới hạn kết nối DNSE – đọc trước
+GitHub Pages không chạy Python/FastAPI. Vì vậy bản PWA trên GitHub **chưa tự kết nối DNSE Production**. Backend `server.py` chỉ chạy cục bộ trên Windows và cần được kiểm thử với tài khoản/SDK DNSE thật. Không đưa API Secret vào GitHub hoặc trình duyệt. iPhone/iPad chưa có backend riêng hoặc relay an toàn; không được hiểu cập nhật GitHub là tự có dữ liệu realtime trên mọi thiết bị.
+
+Trạng thái dữ liệu chỉ được coi là live khi backend nhận bản tin thực từ DNSE. Dữ liệu snapshot/thử nghiệm không phải giá realtime.

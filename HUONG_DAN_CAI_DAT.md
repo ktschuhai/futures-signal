@@ -1,13 +1,15 @@
-# HƯỚNG DẪN CẬP NHẬT FUTURES SIGNAL 1.0
+# HƯỚNG DẪN FUTURES SIGNAL 1.3
 
-1. Giải nén `FuturesSignal_1.0.zip`.
-2. Mở thư mục `FuturesSignal_MVP` bên trong.
-3. Vào repository GitHub Pages hiện tại `ktschuhai/futures-signal`.
-4. Chọn Add file → Upload files.
-5. Kéo **toàn bộ file và thư mục nằm bên trong `FuturesSignal_MVP`** vào GitHub (không kéo thư mục cha, không tải ZIP lên).
-6. Chọn Commit changes để ghi đè bản cũ.
-7. Trên Windows mở trang và nhấn Ctrl+F5. Trên iPhone/iPad đóng ứng dụng PWA hoàn toàn, mở lại khi có mạng và chờ service worker cập nhật.
+## A. Cập nhật GitHub Pages
+1. Tải ZIP và giải nén.
+2. Mở thư mục `FuturesSignal_1.3`.
+3. Upload toàn bộ nội dung bên trong lên repo cũ `ktschuhai/futures-signal`.
+4. Không upload `.env`; không tạo repo mới.
+5. Commit changes. Trên Windows nhấn Ctrl+F5; trên iPhone/iPad mở lại PWA sau khi có mạng để Service Worker nhận cache v13.
 
-Không xóa dữ liệu trang web, không xóa localStorage và không tạo repository mới. Watchlist và dữ liệu cục bộ hiện tại được giữ nguyên cùng origin GitHub Pages.
+## B. Bảo mật
+- Không đưa API Key/Secret Production vào GitHub, HTML, JavaScript hoặc ảnh chụp.
+- File `.env` chỉ tạo trên máy tính cục bộ từ `.env.example`; `.gitignore` đã loại `.env`.
 
-Lưu ý: bản 1.0 cập nhật giao diện sáng và responsive; chưa có kết nối DNSE Production. Không dán API Key/Secret vào file frontend hoặc GitHub.
+## C. Kết nối DNSE
+GitHub Pages chỉ phục vụ PWA tĩnh, không chạy `server.py`. Backend Windows trong gói là nhánh chạy thử riêng; cần cài SDK DNSE và xác minh thực tế trước khi coi là live. PWA GitHub hiện chưa có cầu nối an toàn tới backend và chưa cấp dữ liệu realtime độc lập cho iPhone/iPad.
